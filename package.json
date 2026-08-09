@@ -136,10 +136,11 @@
                 {
                     "target": "default",
                     "arch": [
-                        "universal"
+                        "x64"
                     ]
                 }
             ],
+            "minimumSystemVersion": "10.13.0",
             "category": "public.app-category.social-networking",
             "darkModeSupport": true,
             "extendInfo": {

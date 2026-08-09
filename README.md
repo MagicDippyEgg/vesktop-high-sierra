@@ -14,7 +14,7 @@ Vesktop is a custom Discord desktop app but for Legacy OSes support
 - Much more lightweight and faster than the official Discord app
 - Windows NT 6.x (Vista _with [Extended kernel](https://win32subsystem.live/extended-kernel/download/)_, 7, 8, 8.1) Support
 - Windows 32-bit support
-- macOS Catalina 10.15 Support
+- macOS High Sierra 10.13 Support
 - Much better privacy, since Discord has no access to your system
 
 **Not yet supported**:
@@ -142,9 +142,9 @@ pnpm start
 pnpm package
 ```
 
-## For macOS Catalina (10.15)  
+## For macOS High Sierra (10.13)
 > [!NOTE]  
-> Since macOS Catalina only supports Intel Macs, so building with universal binary is pointless.
+> Since macOS High Sierra only supports Intel Macs, so building with universal binary is pointless.
 > 
 > You can replace `universal` with `x64` to build Intel Macs (x64 binaries) only.
 
@@ -182,7 +182,7 @@ Change to like this.
                     ]
                 }
             ],
-            "minimumSystemVersion": "10.15.0",
+            "minimumSystemVersion": "10.13.0",
             "category": "public.app-category.social-networking",
             "darkModeSupport": true,
             "extendInfo": {
@@ -205,8 +205,8 @@ cd Vesktop
 # Install dependencies
 pnpm i
 
-# Downgrade Electron to v32 (last version supported on Catalina, based on Chromium 128)
-pnpm i -f electron@32
+# Downgrade Electron to v26 (last version supported on High Sierra, based on Chromium 116)
+pnpm i -f electron@26
 
 # Package the app
 pnpm package
