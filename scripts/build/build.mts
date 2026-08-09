@@ -24,7 +24,7 @@ const NodeCommonOpts: BuildOptions = {
     format: "cjs",
     platform: "node",
     external: ["electron"],
-    target: ["esnext"],
+    target: ["node18"],
     loader: {
         ".node": "file"
     },
