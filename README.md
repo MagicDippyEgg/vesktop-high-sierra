@@ -1,3 +1,7 @@
+# currently broken still WIP
+
+old readme from original repo keeping for me to edit it
+
 # Vesktop-Legacy
 
 Vesktop is a custom Discord desktop app but for Legacy OSes support
