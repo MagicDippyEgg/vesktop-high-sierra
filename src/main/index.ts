@@ -85,8 +85,8 @@ function init() {
 
     disabledFeatures.forEach(feat => enabledFeatures.delete(feat));
 
-    const enabledFeaturesArray = enabledFeatures.values().filter(Boolean).toArray();
-    const disabledFeaturesArray = disabledFeatures.values().filter(Boolean).toArray();
+    const enabledFeaturesArray = Array.from(enabledFeatures).filter(Boolean);
+    const disabledFeaturesArray = Array.from(disabledFeatures).filter(Boolean);
 
     if (enabledFeaturesArray.length) {
         app.commandLine.appendSwitch("enable-features", enabledFeaturesArray.join(","));
