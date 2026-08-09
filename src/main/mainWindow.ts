@@ -448,8 +448,12 @@ export async function createWindows() {
         if (isDeckGameMode) splash.setFullScreen(true);
     }
 
-    await ensureVencordFiles();
-    runVencordMain();
+    try {
+        await ensureVencordFiles();
+        runVencordMain();
+    } catch (e) {
+        console.error("Failed to load Vencord files or main process script:", e);
+    }
 
     mainWin = createMainWindow();
 

@@ -136,10 +136,11 @@
                 {
                     "target": "default",
                     "arch": [
-                        "universal"
+                        "x64"
                     ]
                 }
             ],
+            "minimumSystemVersion": "10.13.0",
             "category": "public.app-category.social-networking",
             "darkModeSupport": true,
             "extendInfo": {
@@ -149,7 +150,7 @@
                 "com.apple.security.device.camera": true,
                 "CFBundleIconName": "Icon"
             },
-            "notarize": true
+            "notarize": false
         },
         "dmg": {
             "background": "build/background.tiff",
@@ -210,8 +211,7 @@
             "enableNodeCliInspectArguments": false,
             "enableEmbeddedAsarIntegrityValidation": false,
             "onlyLoadAppFromAsar": true,
-            "loadBrowserProcessSpecificV8Snapshot": false,
-            "grantFileProtocolExtraPrivileges": false
+            "loadBrowserProcessSpecificV8Snapshot": false
         }
     },
     "pnpm": {
