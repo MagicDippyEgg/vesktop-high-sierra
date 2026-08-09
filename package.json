@@ -211,8 +211,7 @@
             "enableNodeCliInspectArguments": false,
             "enableEmbeddedAsarIntegrityValidation": false,
             "onlyLoadAppFromAsar": true,
-            "loadBrowserProcessSpecificV8Snapshot": false,
-            "grantFileProtocolExtraPrivileges": false
+            "loadBrowserProcessSpecificV8Snapshot": false
         }
     },
     "pnpm": {
