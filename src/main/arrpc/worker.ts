@@ -19,55 +19,59 @@ const inviteCallbacks = new Map<string, InviteCallback>();
 const linkCallbacks = new Map<string, LinkCallback>();
 
 (async function () {
-    const { workerPort } = workerData as { workerPort: MessagePort };
+    try {
+        const { workerPort } = workerData as { workerPort: MessagePort };
 
-    server = await new Server();
+        server = await new Server();
 
-    server.on("activity", (data: any) => {
-        const event: ArRpcEvent = {
-            type: "activity",
-            data: JSON.stringify(data),
-            nonce: randomUUID()
-        };
-        workerPort.postMessage(event);
-    });
+        server.on("activity", (data: any) => {
+            const event: ArRpcEvent = {
+                type: "activity",
+                data: JSON.stringify(data),
+                nonce: randomUUID()
+            };
+            workerPort.postMessage(event);
+        });
 
-    server.on("invite", (invite: string, callback: InviteCallback) => {
-        const nonce = randomUUID();
-        inviteCallbacks.set(nonce, callback);
+        server.on("invite", (invite: string, callback: InviteCallback) => {
+            const nonce = randomUUID();
+            inviteCallbacks.set(nonce, callback);
 
-        const event: ArRpcEvent = {
-            type: "invite",
-            data: invite,
-            nonce
-        };
-        workerPort.postMessage(event);
-    });
+            const event: ArRpcEvent = {
+                type: "invite",
+                data: invite,
+                nonce
+            };
+            workerPort.postMessage(event);
+        });
 
-    server.on("link", async (data: any, callback: LinkCallback) => {
-        const nonce = randomUUID();
-        linkCallbacks.set(nonce, callback);
+        server.on("link", async (data: any, callback: LinkCallback) => {
+            const nonce = randomUUID();
+            linkCallbacks.set(nonce, callback);
 
-        const event: ArRpcEvent = {
-            type: "link",
-            data,
-            nonce
-        };
-        workerPort.postMessage(event);
-    });
+            const event: ArRpcEvent = {
+                type: "link",
+                data,
+                nonce
+            };
+            workerPort.postMessage(event);
+        });
 
-    workerPort.on("message", (e: ArRpcHostEvent) => {
-        switch (e.type) {
-            case "ack-invite": {
-                inviteCallbacks.get(e.nonce)?.(e.data);
-                inviteCallbacks.delete(e.nonce);
-                break;
+        workerPort.on("message", (e: ArRpcHostEvent) => {
+            switch (e.type) {
+                case "ack-invite": {
+                    inviteCallbacks.get(e.nonce)?.(e.data);
+                    inviteCallbacks.delete(e.nonce);
+                    break;
+                }
+                case "ack-link": {
+                    linkCallbacks.get(e.nonce)?.(e.data);
+                    linkCallbacks.delete(e.nonce);
+                    break;
+                }
             }
-            case "ack-link": {
-                linkCallbacks.get(e.nonce)?.(e.data);
-                linkCallbacks.delete(e.nonce);
-                break;
-            }
-        }
-    });
+        });
+    } catch (e) {
+        console.error("arRPC worker failed to initialize server:", e);
+    }
 })();

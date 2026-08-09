@@ -29,6 +29,15 @@ export async function initArRPC() {
             transferList: [workerPort]
         });
 
+        worker.on("error", err => {
+            console.error("arRPC worker thread encountered an error:", err);
+        });
+
+        worker.on("exit", code => {
+            console.log(`arRPC worker thread exited with code: ${code}`);
+            worker = null as any;
+        });
+
         hostPort.on("message", async ({ type, nonce, data }: ArRpcEvent) => {
             switch (type) {
                 case "activity": {
